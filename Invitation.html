@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raven & Irish's Wedding Invitation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f9f8f6;
+            color: #2c2c2c;
+            overflow-x: hidden;
+        }
+        .serif-font { font-family: 'Playfair Display', serif; }
+        .bg-custom-gold { background-color: #c5a059; }
+        .text-custom-gold { color: #c5a059; }
+        .border-custom-gold { border-color: #c5a059; }
+
+        /* Simple Fade In Animation class */
+        .fade-in { animation: fadeIn 1.2s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Avatar Click & Pulse Animation */
+        .avatar-ring { transition: all 0.3s ease; }
+        .avatar-ring:hover { transform: scale(1.05); box-shadow: 0 10px 25px -5px rgba(197, 160, 89, 0.4); }
+        .pulse-ring {
+            box-shadow: 0 0 0 0 rgba(197, 160, 89, 0.7);
+            animation: pulse-gold 2s infinite;
+        }
+        @keyframes pulse-gold { 70% { box-shadow: 0 0 0 15px rgba(197, 160, 89, 0); } 100% { box-shadow: 0 0 0 0 rgba(197, 160, 89, 0); } }
+    </style>
+</head>
+<body class="antialiased flex justify-center items-center min-h-screen">
+
+    <div class="w-full max-w-md bg-white min-h-screen shadow-2xl relative flex flex-col justify-between overflow-y-auto overflow-x-hidden">
+        
+        <header class="relative h-[85vh] flex flex-col justify-end text-center p-6 bg-cover bg-center" style="background-image: linear-gradient(to top, rgba(0,0,0,0.7), rgba(0,0,0,0.1)), url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80');">
+            <div class="absolute top-6 left-0 right-0 text-white text-xs tracking-widest uppercase font-medium">
+                The Wedding of
+            </div>
+            <div class="text-white z-10 mb-8">
+                <h1 class="serif-font text-5xl italic font-bold mb-2">Raven <span class="text-custom-gold not-italic">&</span> Irish</h1>
+                <p class="text-sm tracking-widest uppercase font-light text-gray-200">December 14, 2026 • Tagaytay City</p>
+            </div>
+            <a href="#meet" class="absolute bottom-6 left-1/2 transform -translate-x-1/2 text-white animate-bounce">
+                <i class="fa-solid fa-chevron-down text-lg"></i>
+            </a>
+        </header>
+
+        <main class="flex-grow">
+            
+            <section id="meet" class="py-16 px-6 text-center bg-white border-b border-gray-100">
+                <h2 class="serif-font text-2xl text-gray-800 mb-10">Meet The Couple</h2>
+                
+                <div class="flex justify-center items-center gap-10 relative">
+                    <div class="text-center">
+                        <a href="#greeting-raven" onclick="showGreeting('raven')" class="block cursor-pointer group">
+                            <div class="relative w-32 h-32 mx-auto mb-4">
+                                <img src="https://images.unsplash.com/photo-1521119989659-a83eee488004?q=80&w=300&h=300&auto=format&fit=crop&crop=faces" 
+                                     alt="Raven" 
+                                     class="avatar-ring pulse-ring rounded-full object-cover w-full h-full border-4 border-white shadow-lg group-hover:border-custom-gold transition">
+                                <div class="absolute -bottom-2 -right-2 bg-custom-gold text-white rounded-full w-10 h-10 flex items-center justify-center text-xl font-bold shadow-md border-2 border-white">R</div>
+                            </div>
+                            <h3 class="serif-font text-xl font-semibold text-gray-800 group-hover:text-custom-gold transition">Raven</h3>
+                            <p class="text-xs text-stone-500 uppercase tracking-wider">The Groom</p>
+                        </a>
+                    </div>
+
+                    <div class="text-center">
+                        <a href="#greeting-irish" onclick="showGreeting('irish')" class="block cursor-pointer group">
+                            <div class="relative w-32 h-32 mx-auto mb-4">
+                                <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=300&h=300&auto=format&fit=crop&crop=faces" 
+                                     alt="Irish" 
+                                     class="avatar-ring pulse-ring rounded-full object-cover w-full h-full border-4 border-white shadow-lg group-hover:border-custom-gold transition">
+                                <div class="absolute -bottom-2 -right-2 bg-custom-gold text-white rounded-full w-10 h-10 flex items-center justify-center text-xl font-bold shadow-md border-2 border-white">I</div>
+                            </div>
+                            <h3 class="serif-font text-xl font-semibold text-gray-800 group-hover:text-custom-gold transition">Irish</h3>
+                            <p class="text-xs text-stone-500 uppercase tracking-wider">The Bride</p>
+                        </a>
+                    </div>
+                    
+                    <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-custom-gold opacity-40 text-2xl serif-font">&</div>
+                </div>
+
+                <p class="text-xs text-gray-400 mt-12 italic">Tap on our photos to read our personal message to you.</p>
+            </section>
+
+            <section id="greetings-container" class="py-12 px-6 bg-stone-50 border-b border-gray-100 hidden fade-in">
+                
+                <div id="greeting-raven" class="hidden greeting-content text-center">
+                    <div class="text-custom-gold text-3xl mb-4 serif-font">"</div>
+                    <h3 class="serif-font text-xl font-bold text-gray-800 mb-3">A Message from Raven</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed italic px-4">
+                        "I am incredibly excited to start this new chapter with Irish. Thank you for being a part of our journey and witnessing our vows. Your love and support mean the world to us."
+                    </p>
+                </div>
+
+                <div id="greeting-irish" class="hidden greeting-content text-center">
+                    <div class="text-custom-gold text-3xl mb-4 serif-font">"</div>
+                    <h3 class="serif-font text-xl font-bold text-gray-800 mb-3">A Message from Irish</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed italic px-4">
+                        "Welcome to our wedding day! Raven and I are overjoyed to share this moment with you. Your presence makes our celebration complete. Get ready to eat, drink, and dance the night away!"
+                    </p>
+                </div>
+
+            </section>
+
+            <section class="py-12 px-6 text-center border-b border-gray-100 bg-white">
+                <span class="text-custom-gold text-sm tracking-widest uppercase block mb-3">Save The Date</span>
+                <p class="serif-font italic text-lg text-gray-700 leading-relaxed">
+                    "And over all these virtues put on love, which binds them all together in perfect unity."
+                </p>
+                <p class="text-xs text-gray-400 mt-2">— Colossians 3:14</p>
+                <p class="mt-6 text-sm text-gray-600">
+                    Together with our families, we invite you to celebrate the beginning of our forever.
+                </p>
+            </section>
+
+            <section id="details" class="py-12 px-6 bg-stone-50 border-b border-gray-100">
+                <h2 class="serif-font text-2xl text-center font-bold mb-8 text-gray-800">When & Where</h2>
+                
+                <div class="space-y-6">
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-stone-200 text-center">
+                        <div class="text-custom-gold text-2xl mb-2"><i class="fa-solid fa-church"></i></div>
+                        <h3 class="serif-font font-bold text-lg text-gray-800">The Ceremony</h3>
+                        <p class="text-sm text-gray-600 mt-1">Caleruega Chapel, Nasugbu, Batangas</p>
+                        <p class="text-xs text-custom-gold font-semibold mt-2">2:00 PM in the Afternoon</p>
+                        <a href="https://maps.app.goo.gl/8JcE6N5q9Fq5y2qL7" target="_blank" class="inline-block mt-4 text-xs bg-stone-800 text-white px-4 py-2 rounded-full uppercase tracking-wider hover:bg-stone-700 transition">
+                            <i class="fa-solid fa-map-location-dot mr-1"></i> View Map
+                        </a>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-stone-200 text-center">
+                        <div class="text-custom-gold text-2xl mb-2"><i class="fa-solid fa-champagne-glasses"></i></div>
+                        <h3 class="serif-font font-bold text-lg text-gray-800">The Reception</h3>
+                        <p class="text-sm text-gray-600 mt-1">Aria Botanical Gardens, Tagaytay City</p>
+                        <p class="text-xs text-custom-gold font-semibold mt-2">Immediately Following Ceremony</p>
+                        <a href="https://maps.app.goo.gl/4vN8YfA6x5e8K6Sj8" target="_blank" class="inline-block mt-4 text-xs bg-stone-800 text-white px-4 py-2 rounded-full uppercase tracking-wider hover:bg-stone-700 transition">
+                            <i class="fa-solid fa-map-location-dot mr-1"></i> View Map
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <section class="py-12 px-6 text-center bg-white border-b border-gray-100">
+                <h2 class="serif-font text-2xl font-bold mb-4 text-gray-800">Attire & Color Motif</h2>
+                <p class="text-sm text-gray-600 mb-6">We would love to see our family and friends dressed in our wedding colors.</p>
+                
+                <div class="flex justify-center gap-4 mb-6">
+                    <div class="w-10 h-10 rounded-full bg-stone-200 border border-gray-300 shadow-inner" title="Champagne"></div>
+                    <div class="w-10 h-10 rounded-full bg-stone-400 shadow-inner" title="Sage Green"></div>
+                    <div class="w-10 h-10 rounded-full bg-stone-700 shadow-inner" title="Dark Slate"></div>
+                    <div class="w-10 h-10 rounded-full bg-custom-gold shadow-inner" title="Gold"></div>
+                </div>
+                
+                <div class="text-xs text-gray-500 space-y-1">
+                    <p><strong>Men:</strong> Barong Tagalog or Suit / Slacks</p>
+                    <p><strong>Women:</strong> Long Dress / Formal Cocktail Attire</p>
+                    <p class="text-red-500 font-medium mt-2">Strictly no wearing of White or Denim.</p>
+                </div>
+            </section>
+
+            <section class="py-12 px-6 bg-stone-50 text-center border-b border-gray-100">
+                <h2 class="serif-font text-2xl font-bold mb-3 text-gray-800">Gifts</h2>
+                <p class="text-sm text-gray-600 mb-6">
+                    Your presence at our wedding is the greatest gift of all. However, if you wish to bless us with a token, a monetary gift for our new home will be deeply appreciated.
+                </p>
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-stone-200 inline-block w-full max-w-xs">
+                    <div class="text-sm font-semibold text-gray-800 mb-2">GCash / QRPh</div>
+                    <div class="w-40 h-40 bg-gray-200 mx-auto mb-3 flex items-center justify-center text-gray-400 text-xs rounded-lg border border-dashed border-gray-400">
+                        <i class="fa-solid fa-qrcode text-4xl"></i>
+                    </div>
+                    <p class="text-xs font-mono text-gray-600">Irish Mae S. • 0917-123-4567</p>
+                </div>
+            </section>
+
+            <section class="py-12 px-6 bg-white">
+                <h2 class="serif-font text-2xl text-center font-bold mb-3 text-gray-800">RSVP</h2>
+                <p class="text-sm text-center text-gray-600 mb-6">Please respond on or before November 14, 2026.</p>
+
+                <form id="rsvpForm" class="space-y-4 max-w-lg mx-auto" onsubmit="handleRSVP(event)">
+                    <div>
